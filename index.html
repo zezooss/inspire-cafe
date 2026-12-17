@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <title>Inspire Cafe and Bakery | إنسباير كافيه آند بيكري</title>
+  <meta name="claude:search"
+    content="Bilingual Arabic and English landing page for Inspire Cafe and Bakery in Nasr City, Cairo. Shows the full drink and bakery menu with prices, current free mini cinnabon offer, opening hours, location and WhatsApp booking. Dark green and gold coffee shop website.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Cormorant+Garamond:wght@500;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --g: #0f3328;
+      --g2: #16443a;
+      --gold: #c9a24b;
+      --gold2: #e2c378;
+      --bg: #f6f0e2;
+      --fg: #1d2a24;
+      --card: #fffaf0;
+      --mut: #5c6a62;
+      --line: #d9ccae;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    @media(prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b241c;
+        --fg: #f1ead8;
+        --card: #12382d;
+        --mut: #a9b7ad;
+        --line: #285044
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0b241c;
+      --fg: #f1ead8;
+      --card: #12382d;
+      --mut: #a9b7ad;
+      --line: #285044
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: Cairo, system-ui, sans-serif;
+      line-height: 1.7
+    }
+
+    .en {
+      font-family: "Cormorant Garamond", Cairo, serif
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Cormorant Garamond", Cairo, serif;
+      line-height: 1.15;
+      margin: 0
+    }
+
+    html[lang=ar] h1,
+    html[lang=ar] h2,
+    html[lang=ar] h3 {
+      font-family: Cairo, sans-serif;
+      font-weight: 800
+    }
+
+    img {
+      max-width: 100%;
+      display: block
+    }
+
+    a {
+      color: inherit
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: auto;
+      padding: 0 20px
+    }
+
+    header {
+      position: fixed;
+      inset: env(safe-area-inset-top, 0px) 0 auto 0;
+      z-index: 20;
+      background: rgba(15, 51, 40, .92);
+      backdrop-filter: blur(8px);
+      color: #f6f0e2
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: env(safe-area-inset-top, 0px);
+      background: rgba(15, 51, 40, .92);
+      z-index: 30
+    }
+
+    header .wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      height: 64px
+    }
+
+    .brand {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--gold2);
+      text-decoration: none;
+      margin-inline-end: auto
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      font-size: 15px
+    }
+
+    nav a {
+      text-decoration: none;
+      opacity: .85
+    }
+
+    nav a:hover {
+      opacity: 1;
+      color: var(--gold2)
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: transparent;
+      color: inherit;
+      font: 600 15px Cairo, sans-serif;
+      cursor: pointer;
+      text-decoration: none
+    }
+
+    .btn.gold {
+      background: var(--gold);
+      color: #10261d
+    }
+
+    .btn:hover {
+      filter: brightness(1.1)
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--gold2);
+      outline-offset: 2px
+    }
+
+    #lang {
+      padding: 6px 14px
+    }
+
+    .hero {
+      background: var(--g);
+      color: #f6f0e2;
+      padding: 120px 0 70px;
+      overflow: hidden
+    }
+
+    .hero .wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 40px;
+      align-items: center
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 6.4vw, 76px);
+      color: #f6f0e2
+    }
+
+    .hero p {
+      max-width: 46ch;
+      color: #d5dccf;
+      font-size: 18px
+    }
+
+    .cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 26px
+    }
+
+    .hero .pic {
+      border-radius: 240px 240px 24px 24px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      aspect-ratio: 4/5;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, .35)
+    }
+
+    .hero .pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .facts {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin-top: 34px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(201, 162, 75, .4);
+      font-size: 14px;
+      color: #d5dccf
+    }
+
+    .facts b {
+      display: block;
+      color: var(--gold2);
+      font-size: 20px
+    }
+
+    .offer {
+      background: var(--gold);
+      color: #10261d;
+      text-align: center;
+      padding: 16px 20px;
+      font-weight: 800;
+      font-size: 18px
+    }
+
+    section {
+      padding: 80px 0
+    }
+
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 30px
+    }
+
+    .head h2 {
+      font-size: clamp(32px, 4.6vw, 52px)
+    }
+
+    .head p {
+      margin: 0;
+      max-width: 44ch;
+      color: var(--mut)
+    }
+
+    .feat {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-block: 1px solid var(--line);
+      padding: 0
+    }
+
+    .feat div {
+      padding: 22px 18px;
+      border-inline-end: 1px solid var(--line)
+    }
+
+    .feat div:last-child {
+      border: 0
+    }
+
+    .feat b {
+      display: block;
+      color: var(--gold);
+      font-size: 17px
+    }
+
+    .feat span {
+      color: var(--mut);
+      font-size: 14px
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 22px
+    }
+
+    .tab {
+      white-space: nowrap;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      background: transparent;
+      color: var(--fg);
+      font: 600 15px Cairo, sans-serif;
+      cursor: pointer
+    }
+
+    .tab[aria-selected=true] {
+      background: var(--g);
+      color: var(--gold2);
+      border-color: var(--g)
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 32px;
+      align-items: start
+    }
+
+    .menu .pic {
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 1;
+      position: sticky;
+      top: 90px
+    }
+
+    .menu .pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .items {
+      list-style: none;
+      margin: 0;
+      padding: 0
+    }
+
+    .items li {
+      display: flex;
+      gap: 12px;
+      align-items: baseline;
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--line)
+    }
+
+    .items li i {
+      flex: 1;
+      border-bottom: 1px dotted var(--line);
+      transform: translateY(-4px)
+    }
+
+    .items small {
+      display: block;
+      color: var(--mut);
+      font-size: 13px;
+      line-height: 1.4
+    }
+
+    .price {
+      font-weight: 800;
+      color: var(--gold);
+      white-space: nowrap;
+      direction: ltr
+    }
+
+    .note {
+      color: var(--mut);
+      font-size: 14px;
+      margin-top: 14px
+    }
+
+    .about {
+      background: var(--g);
+      color: #f6f0e2
+    }
+
+    .about .wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      align-items: center
+    }
+
+    .about img {
+      border-radius: 20px;
+      border: 2px solid var(--gold)
+    }
+
+    .about p {
+      color: #d5dccf;
+      font-size: 18px
+    }
+
+    .gal {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 190px;
+      gap: 12px
+    }
+
+    .gal img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 14px
+    }
+
+    .gal .w {
+      grid-column: span 2
+    }
+
+    .gal .t {
+      grid-row: span 2
+    }
+
+    .visit {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px
+    }
+
+    .card h3 {
+      font-size: 28px;
+      margin-bottom: 10px
+    }
+
+    .card p {
+      margin: 6px 0;
+      color: var(--mut)
+    }
+
+    .card b {
+      color: var(--fg)
+    }
+
+    footer {
+      background: linear-gradient(180deg, #0d2a20, #07170f);
+      color: #d5dccf;
+      padding: 48px 0 22px
+    }
+
+    .ft {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr auto;
+      gap: 30px;
+      align-items: center;
+      padding-bottom: 30px;
+      border-bottom: 1px solid rgba(201, 162, 75, .25)
+    }
+
+    .fb {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 32px;
+      letter-spacing: .32em;
+      color: #f6f0e2;
+      direction: ltr
+    }
+
+    .fs {
+      font-size: 11px;
+      letter-spacing: .35em;
+      color: var(--gold2);
+      direction: ltr
+    }
+
+    .fm {
+      display: grid;
+      gap: 2px;
+      font-size: 14px;
+      color: #a9b7ad
+    }
+
+    .fm b {
+      color: #f6f0e2;
+      font-weight: 600
+    }
+
+    .soc {
+      display: flex;
+      gap: 10px
+    }
+
+    .soc a {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 162, 75, .5);
+      display: grid;
+      place-items: center;
+      color: var(--gold2);
+      text-decoration: none
+    }
+
+    .soc a:hover {
+      background: var(--gold);
+      color: #10261d
+    }
+
+    .fz {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 18px;
+      font-size: 13px;
+      color: #8fa096
+    }
+
+    .fz span {
+      display: flex;
+      gap: 20px
+    }
+
+    .fz a {
+      text-decoration: none
+    }
+
+    .fz a:hover {
+      color: var(--gold2)
+    }
+
+    .wa {
+      position: fixed;
+      inset-block-end: calc(18px + env(safe-area-inset-bottom, 0px));
+      inset-inline-start: 18px;
+      z-index: 25;
+      background: var(--gold);
+      color: #10261d;
+      border: 2px solid #f6f0e2;
+      border-radius: 50%;
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .3)
+    }
+
+    @media(max-width:860px) {
+      .ft {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center
+      }
+
+      .soc {
+        justify-content: center
+      }
+
+      .fz {
+        justify-content: center
+      }
+
+      nav {
+        display: none
+      }
+
+      .hero .wrap,
+      .menu,
+      .about .wrap,
+      .visit {
+        grid-template-columns: 1fr
+      }
+
+      .hero {
+        padding-top: 100px
+      }
+
+      .menu .pic {
+        position: static;
+        aspect-ratio: 16/10
+      }
+
+      .feat {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .feat div:nth-child(2) {
+        border: 0
+      }
+
+      .gal {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .hero .pic {
+        aspect-ratio: 1;
+        border-radius: 120px 120px 20px 20px
+      }
+
+      header .btn.gold {
+        display: none
+      }
+    }
+
+    @media(prefers-reduced-motion:no-preference) {
+      .hero .pic {
+        animation: rise .9s ease-out both
+      }
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(24px)
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#top">Inspire</a>
+      <nav><a href="#menu" data-t="n_menu"></a><a href="#about" data-t="n_about"></a><a href="#visit"
+          data-t="n_visit"></a></nav>
+      <button class="btn" id="lang" aria-label="Language">EN</button>
+      <a class="btn gold wal" data-t="book" target="_blank" rel="noopener"></a>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="wrap">
+        <div>
+          <h1 data-t="h1"></h1>
+          <p data-t="sub"></p>
+          <div class="cta"><a class="btn gold wal" data-t="book" target="_blank" rel="noopener"></a><a class="btn"
+              href="#menu" data-t="seemenu" style="color:#f6f0e2"></a></div>
+          <div class="facts">
+            <div><b data-t="f1"></b><span data-t="f1s"></span></div>
+            <div><b data-t="f2"></b><span data-t="f2s"></span></div>
+            <div><b data-t="f3"></b><span data-t="f3s"></span></div>
+          </div>
+        </div>
+        <div class="pic"><img data-k="spread" alt="Inspire pastries and coffee"></div>
+      </div>
+    </div>
+    <div class="offer" data-t="offer"></div>
+
+    <section>
+      <div class="wrap">
+        <div class="feat">
+          <div><b data-t="v1"></b><span data-t="v1s"></span></div>
+          <div><b data-t="v2"></b><span data-t="v2s"></span></div>
+          <div><b data-t="v3"></b><span data-t="v3s"></span></div>
+          <div><b data-t="v4"></b><span data-t="v4s"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" style="padding-top:20px">
+      <div class="wrap">
+        <div class="head">
+          <h2 data-t="n_menu"></h2>
+          <p data-t="menusub"></p>
+        </div>
+        <div class="tabs" role="tablist" id="tabs"></div>
+        <div class="menu">
+          <div class="pic"><img id="mimg" alt=""></div>
+          <div>
+            <ul class="items" id="items"></ul>
+            <p class="note" data-t="note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="wrap">
+        <img data-k="interior" alt="Inside Inspire cafe">
+        <div>
+          <h2 data-t="abh" style="font-size:clamp(32px,4.6vw,52px);margin-bottom:14px"></h2>
+          <p data-t="ab1"></p>
+          <p data-t="ab2"></p><a class="btn gold wal" data-t="book" target="_blank" rel="noopener"></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit" style="padding-top:0">
+      <div class="wrap">
+        <div class="head">
+          <h2 data-t="n_visit"></h2>
+        </div>
+        <div class="visit">
+          <div class="card">
+            <h3 data-t="addrh"></h3>
+            <p data-t="addr"></p>
+            <p data-t="addr2"></p>
+            <p><b data-t="hrsl"></b> <span data-t="hrs"></span></p>
+            <div class="cta"><a class="btn gold" href="https://maps.app.goo.gl/W94fwZfBxn9ojPC97" target="_blank"
+                rel="noopener" data-t="map"></a></div>
+          </div>
+          <div class="card">
+            <h3 data-t="conth"></h3>
+            <p><b data-t="phl"></b> <a href="tel:+201094576090" dir="ltr">010 94576090</a></p>
+            <p><b data-t="eml"></b> <a href="mailto:inspirecafe2026@gmail.com">inspirecafe2026@gmail.com</a></p>
+            <div class="cta"><a class="btn gold wal" data-t="book" target="_blank" rel="noopener"></a><a class="btn"
+                href="tel:+201094576090" data-t="call"></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="ft">
+        <div>
+          <div class="fb">INSPIRE</div>
+          <div class="fs">CAFE AND BAKERY</div>
+        </div>
+        <div class="fm"><b data-t="tag"></b><span data-t="addr"></span><span dir="ltr">010 94576090</span></div>
+        <div class="soc">
+          <a class="wal" aria-label="WhatsApp" target="_blank" rel="noopener"></a>
+          <a href="https://www.instagram.com/inspire_cafe_and_bakery/" target="_blank" rel="noopener"
+            aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+              stroke-width="1.8">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+            </svg></a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg
+              viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M14 8h3V4h-3c-2.2 0-4 1.8-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z" />
+            </svg></a>
+        </div>
+      </div>
+      <div class="fz"><small>© 2026 Inspire Cafe and Bakery</small><span><a href="#menu" data-t="n_menu"></a><a
+            href="#about" data-t="n_about"></a><a href="#visit" data-t="n_visit"></a></span></div>
+    </div>
+  </footer>
+  <a class="wa wal" aria-label="WhatsApp" target="_blank" rel="noopener"></a>
+
+  <script>
+    // Images: replace the files in the images folder (keep the same names), or change the paths here.
+    var IMG = {interior: "images/about.jpg", spread: "images/hero.jpg", drinks: "images/frappes.jpg", roll: "images/bakery.jpg", cake: "images/cakes.jpg", latte: "images/hot-drinks.jpg", mojito: "images/mojitos.jpg", iced: "images/iced-drinks.jpg"};
+    var T = {
+      ar: {
+        n_menu: "المنيو", n_about: "من نحن", n_gal: "المعرض", n_visit: "زورونا", book: "واتساب", seemenu: "شوف المنيو",
+        h1: "قهوة تلهمك لحظة حلوة.", sub: "مشروبات سيجنتشر، فرابيه، ومخبوزات طازجة كل يوم، في مكان دافي لأحلى اللحظات.",
+        f1: "٨ ص – ١٢ م", f1s: "كل يوم", f2: "طازج", f2s: "مخبوزات يومياً", f3: "هدية", f3s: "ميني سينابون مع أي مشروب",
+        offer: "العرض بدأ من النهاردة! أي مشروب عليه ميني سينابون هدية (حلو أو حادق)",
+        v1: "قهوة مختصة", v1s: "إسبريسو وكلاسيكيات ساخنة", v2: "مخبوزات طازجة", v2s: "سينابون وكوكيز وكيك", v3: "مشروبات سيجنتشر", v3s: "فرابيه وموهيتو ومثلجة", v4: "مكان دافي", v4s: "في الكافيه أو تيك أواي",
+        menusub: "الأسعار بالجنيه المصري. السعر المزدوج يعني صغير / كبير.", note: "الكيك بالطلب المسبق. الأسعار قابلة للتغيير.",
+        abh: "إنسباير كافيه آند بيكري", ab1: "إنسباير مكان بسيط فكرته إن كل رشفة تبقى لحظة. بنحضّر القهوة بإيد باريستا، ونخبز السينابون والكوكيز طازج كل يوم.", ab2: "تعالَ اقعد، خد وقتك، وجرب نكهة اليوم.",
+        addrh: "العنوان", addr: "٢ شارع د. إبراهيم أبو النجا، حي السفارات، مدينة نصر، القاهرة", addr2: "داخل الكافيه وتيك أواي", hrsl: "المواعيد:", hrs: "يومياً من ٨:٠٠ ص حتى ١٢:٠٠ م", map: "افتح على خرائط جوجل",
+        conth: "تواصل معانا", phl: "التليفون:", eml: "الإيميل:", call: "اتصل بينا", tag: "Where every sip inspires a moment", wa: "احجز / اطلب واتساب",
+        wam: "أهلاً إنسباير، عايز أحجز طاولة.",
+        cats: ["ساخنة", "مثلجة", "فرابيه", "موهيتو", "كوكيز وسينابون", "كيك"]
+      },
+      en: {
+        n_menu: "Menu", n_about: "About us", n_gal: "Gallery", n_visit: "Visit us", book: "WhatsApp", seemenu: "See the menu",
+        h1: "Coffee that inspires a moment.", sub: "Signature drinks, frappes and fresh bakes every day, in a cozy place for beautiful moments.",
+        f1: "8 AM – 12 AM", f1s: "Open daily", f2: "Fresh", f2s: "Baked daily", f3: "Free", f3s: "Mini cinnabon with any drink",
+        offer: "The offer starts today! Get a FREE mini cinnabon (sweet or savory) with any drink.",
+        v1: "Specialty coffee", v1s: "Espresso and hot classics", v2: "Fresh bakery", v2s: "Cinnamon rolls, cookies, cakes", v3: "Signature drinks", v3s: "Frappes, mojitos, iced coffee", v4: "Cozy space", v4s: "Dine-in and takeaway",
+        menusub: "Prices in EGP. Two prices mean single / double or small / large.", note: "Cakes are made to order. Prices may change.",
+        abh: "Inspire Cafe and Bakery", ab1: "Inspire is a simple idea: every sip should become a moment. We pull coffee by hand and bake our cinnamon rolls and cookies fresh every day.", ab2: "Come sit, take your time, and try the flavor of the day.",
+        addrh: "Address", addr: "2 Dr. Ibrahim Abu El-Naga St., El-Sefarat, Nasr City, Cairo", addr2: "Dine-in and takeaway", hrsl: "Hours:", hrs: "Daily, 8:00 AM to 12:00 AM", map: "Open in Google Maps",
+        conth: "Get in touch", phl: "Phone:", eml: "Email:", call: "Call us", tag: "Where every sip inspires a moment", wa: "Book / Order on WhatsApp",
+        wam: "Hi Inspire, I would like to book a table.",
+        cats: ["Hot", "Iced", "Frappes", "Mojitos", "Cookies and rolls", "Cakes"]
+      }
+    };
+    var M = [
+      {i: "latte", l: [["Espresso (Single / Double)", "إسبريسو (سنجل / دبل)", "85 / 100"], ["Espresso Macchiato", "إسبريسو ماكياتو", "100 / 110"], ["Affogato Espresso", "أفوجاتو إسبريسو", "130"], ["Americano", "أمريكانو", "110"], ["Cortado", "كورتادو", "110"], ["Flat White", "فلات وايت", "110"], ["Cappuccino", "كابتشينو", "120 / 130"], ["Caffè Latte", "كافيه لاتيه", "120 / 130"], ["Flavored Latte", "لاتيه بنكهات مختلفة", "120 / 130"], ["Caffè Mocha", "موكا", "150 / 160"], ["Caramel Macchiato", "كراميل ماكياتو", "150 / 160"], ["Caramel Hazelnut Macchiato", "كراميل بندق ماكياتو", "160 / 175"], ["Classic Black Tea", "شاي أسود كلاسيك", "70"], ["Velvet Tea Latte", "فيلفت تي لاتيه", "130"], ["Turkish Coffee", "قهوة تركي", "75"], ["French Coffee", "قهوة فرنساوي", "90"]]},
+      {i: "iced", l: [["Iced Americano", "آيس أمريكانو", "115"], ["Iced Flat White", "آيس فلات وايت", "115"], ["Iced Cappuccino", "آيس كابتشينو", "120"], ["Iced Latte", "آيس لاتيه", "140"], ["Iced Flavored Latte", "آيس لاتيه بنكهات", "170"], ["Iced Caffè Mocha", "آيس موكا", "180"], ["Iced Caramel Macchiato", "آيس كراميل ماكياتو", "180"], ["Iced Caramel Hazelnut Macchiato", "آيس كراميل بندق ماكياتو", "180"]]},
+      {i: "drinks", l: [["Coffee Frappe", "فرابيه قهوة", "175"], ["Vanilla Coffee Frappe", "فرابيه فانيليا كوفي", "120"], ["Caramel Frappe", "فرابيه كراميل", "120"], ["Hazelnut Frappe", "فرابيه بندق", "120"], ["Mocha Frappe", "فرابيه موكا", "125"], ["Classic Vanilla Frappe", "فرابيه فانيليا كلاسيك", "125"], ["Dark Chocolate Frappe", "فرابيه دارك شوكولاتة", "130"], ["Fruity Frappe (Mango / Peach / Raspberry)", "فرابيه فواكه (مانجو / خوخ / توت)", "150"]]},
+      {i: "mojito", l: [["Classic Mojito", "موهيتو كلاسيك", "90"], ["Wild Raspberry Mojito", "موهيتو توت بري", "90"], ["Tropical Mango Mojito", "موهيتو مانجو", "90"], ["Orchard Peach Mojito", "موهيتو خوخ", "90"]]},
+      {i: "roll", l: [["New York Choc. Chip Cookie", "كوكيز نيويورك شوكليت شيب", "190"], ["Lotus Cookie", "كوكيز لوتس", "200"], ["Tiramisu Cookie", "كوكيز تيراميسو", "200"], ["Classic Cinnamon Roll", "سينابون كلاسيك", "150"], ["Flavor of the Day (Caramel, Pecan, Pistachio, Kinder)", "نكهة اليوم (كراميل، بيكان، فستق، كيندر)", "190"], ["Salty Cinnamon Roll (Zaatar, Feta, Olives)", "سينابون مالح (زعتر، جبنة فيتا، زيتون)", "150"]]},
+      {i: "cake", l: [["Banana Walnut Choc Chip Slice", "شريحة كيك الموز والجوز والشوكولاتة", ""], ["Orange Loaf Slice", "شريحة كيك البرتقال", ""], ["Whole Loaves (variety available)", "قوالب كيك كاملة (أنواع متنوعة)", ""]]}];
+    var WAI = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42"/></svg>';
+    var lang = "ar", cat = 0, PH = "201094576090";
+    try {lang = localStorage.getItem("insp-lang") || "ar"} catch (e) { }
+    function esc(s) {return s.replace(/[&<>]/g, function (c) {return {"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c]})}
+    function render() {
+      var t = T[lang], d = document.documentElement;
+      d.lang = lang; d.dir = lang == "ar" ? "rtl" : "ltr";
+      document.querySelectorAll("[data-t]").forEach(function (e) {e.textContent = t[e.dataset.t]});
+      document.getElementById("lang").textContent = lang == "ar" ? "EN" : "عربي";
+      var u = "https://wa.me/" + PH + "?text=" + encodeURIComponent(t.wam);
+      document.querySelectorAll(".wal").forEach(function (a) {a.href = u; var k = a.dataset.t; a.innerHTML = WAI + (k ? "<span>" + t[k] + "</span>" : "")});
+      var tb = document.getElementById("tabs"); tb.innerHTML = "";
+      t.cats.forEach(function (c, i) {var b = document.createElement("button"); b.className = "tab"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", i == cat); b.textContent = c; b.onclick = function () {cat = i; render()}; tb.appendChild(b)});
+      var m = M[cat], img = document.getElementById("mimg"); img.src = IMG[m.i]; img.alt = t.cats[cat];
+      document.getElementById("items").innerHTML = m.l.map(function (x) {
+        var n = lang == "ar" ? x[1] : x[0], s = lang == "ar" ? x[0] : x[1], p = x[2] ? x[2] + " " + (lang == "ar" ? "ج.م" : "EGP") : (lang == "ar" ? "اسأل عن السعر" : "Ask for price");
+        return "<li><span>" + esc(n) + "<small>" + esc(s) + "</small></span><i></i><span class=\"price\">" + p + "</span></li>"
+      }).join("");
+    }
+    document.getElementById("lang").onclick = function () {lang = lang == "ar" ? "en" : "ar"; try {localStorage.setItem("insp-lang", lang)} catch (e) { } render()};
+    render();
+    document.querySelectorAll("img[data-k]").forEach(function (e) {e.src = IMG[e.dataset.k]});
+  </script>
+</body>
+
+</html>
